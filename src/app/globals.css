@@ -2,26 +2,238 @@
 @tailwind components;
 @tailwind utilities;
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Updated color tokens for QiTech futuristic dark theme */
+  --background: oklch(0.08 0 0); /* #121212 dark background */
+  --foreground: oklch(1 0 0); /* #FFFFFF white text */
+  --card: oklch(0.08 0 0 / 0.8); /* Semi-transparent dark cards */
+  --card-foreground: oklch(1 0 0); /* White card text */
+  --popover: oklch(0.08 0 0 / 0.9); /* Dark popover with slight transparency */
+  --popover-foreground: oklch(1 0 0); /* White popover text */
+  --primary: oklch(0.7 0.2 240); /* #00D9FF neon blue primary */
+  --primary-foreground: oklch(0.08 0 0); /* Dark text on primary */
+  --secondary: oklch(0.65 0.25 300); /* #A259FF cyber purple secondary */
+  --secondary-foreground: oklch(1 0 0); /* White text on secondary */
+  --muted: oklch(0.15 0 0); /* Slightly lighter dark for muted elements */
+  --muted-foreground: oklch(0.7 0 0); /* #B0B0B0 light gray for paragraph text */
+  --accent: oklch(0.7 0.2 240); /* Neon blue accent */
+  --accent-foreground: oklch(1 0 0); /* White accent text */
+  --destructive: oklch(0.577 0.245 27.325); /* Keep existing destructive */
+  --destructive-foreground: oklch(1 0 0); /* White destructive text */
+  --border: oklch(0.2 0 0 / 0.3); /* Subtle dark borders */
+  --input: oklch(0.12 0 0); /* Dark input backgrounds */
+  --ring: oklch(0.7 0.2 240 / 0.5); /* Neon blue focus rings */
+  --chart-1: oklch(0.7 0.2 240); /* Neon blue chart color */
+  --chart-2: oklch(0.65 0.25 300); /* Cyber purple chart color */
+  --chart-3: oklch(0.6 0.2 180); /* Complementary cyan */
+  --chart-4: oklch(0.75 0.15 60); /* Accent yellow */
+  --chart-5: oklch(0.65 0.2 330); /* Accent magenta */
+  --radius: 0.625rem;
+  --sidebar: oklch(0.08 0 0); /* Dark sidebar */
+  --sidebar-foreground: oklch(1 0 0); /* White sidebar text */
+  --sidebar-primary: oklch(0.7 0.2 240); /* Neon blue sidebar primary */
+  --sidebar-primary-foreground: oklch(0.08 0 0); /* Dark text on sidebar primary */
+  --sidebar-accent: oklch(0.65 0.25 300); /* Purple sidebar accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White sidebar accent text */
+  --sidebar-border: oklch(0.2 0 0 / 0.3); /* Subtle sidebar borders */
+  --sidebar-ring: oklch(0.7 0.2 240 / 0.5); /* Neon blue sidebar focus */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.dark {
+  /* Dark mode uses same tokens since this is a dark-first design */
+  --background: oklch(0.08 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.08 0 0 / 0.8);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.08 0 0 / 0.9);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(0.7 0.2 240);
+  --primary-foreground: oklch(0.08 0 0);
+  --secondary: oklch(0.65 0.25 300);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.15 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.7 0.2 240);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.2 0 0 / 0.3);
+  --input: oklch(0.12 0 0);
+  --ring: oklch(0.7 0.2 240 / 0.5);
+  --chart-1: oklch(0.7 0.2 240);
+  --chart-2: oklch(0.65 0.25 300);
+  --chart-3: oklch(0.6 0.2 180);
+  --chart-4: oklch(0.75 0.15 60);
+  --chart-5: oklch(0.65 0.2 330);
+  --sidebar: oklch(0.08 0 0);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(0.7 0.2 240);
+  --sidebar-primary-foreground: oklch(0.08 0 0);
+  --sidebar-accent: oklch(0.65 0.25 300);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.2 0 0 / 0.3);
+  --sidebar-ring: oklch(0.7 0.2 240 / 0.5);
+}
+
+@theme inline {
+  /* Updated font variables for comprehensive typography system */
+  --font-sans: var(--font-inter); /* Body text uses Inter */
+  --font-mono: var(--font-exo);
+  --font-heading: var(--font-orbitron); /* Headings use Orbitron */
+  --font-subheading: var(--font-rajdhani); /* Sub-headings use Rajdhani */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    /* Use CSS variables directly to avoid relying on a `border-border` utility that may not be generated */
+    border-color: var(--border);
+    outline-color: var(--ring);
   }
-}
+  body {
+    @apply bg-background text-foreground;
+  }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
+  /* Added comprehensive typography classes for QiTech font system */
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  /* Headings - Orbitron, bold, uppercase, futuristic */
+  h1,
+  .heading-1 {
+    font-family: var(--font-orbitron);
+    @apply text-4xl md:text-6xl font-bold uppercase tracking-wider text-white;
+  }
+
+  h2,
+  .heading-2 {
+    font-family: var(--font-orbitron);
+    @apply text-3xl md:text-4xl font-bold uppercase tracking-wide text-white;
+  }
+
+  h3,
+  .heading-3 {
+    font-family: var(--font-orbitron);
+    @apply text-2xl md:text-3xl font-bold uppercase tracking-wide text-white;
+  }
+
+  h4,
+  .heading-4 {
+    font-family: var(--font-orbitron);
+    @apply text-xl md:text-2xl font-bold uppercase tracking-wide text-white;
+  }
+
+  /* Sub-headings - Rajdhani, medium weight, increased letter spacing */
+  .subheading,
+  .section-title {
+    font-family: var(--font-rajdhani);
+    @apply text-lg md:text-xl font-medium tracking-widest text-white/90;
+  }
+
+  .subheading-large {
+    font-family: var(--font-rajdhani);
+    @apply text-xl md:text-2xl font-medium tracking-widest text-white/90;
+  }
+
+  /* Body text - Inter, light gray, optimized for readability */
+  p,
+  .body-text {
+    font-family: var(--font-inter);
+    @apply text-base leading-relaxed text-muted-foreground;
+  }
+
+  .body-large {
+    font-family: var(--font-inter);
+    @apply text-lg leading-relaxed text-muted-foreground;
+  }
+
+  .body-small {
+    font-family: var(--font-inter);
+    @apply text-sm leading-relaxed text-muted-foreground;
+  }
+
+  /* Buttons/CTAs - Orbitron, bold uppercase, with glow effects */
+  .btn-primary {
+    font-family: var(--font-orbitron);
+    @apply font-bold uppercase tracking-wider text-sm;
+  }
+
+  .btn-secondary {
+    font-family: var(--font-orbitron);
+    @apply font-bold uppercase tracking-wider text-sm;
+  }
+
+  /* Added custom gradient utilities for QiTech design */
+  .gradient-blue-purple {
+    background: linear-gradient(135deg, oklch(0.7 0.2 240), oklch(0.65 0.25 300));
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, oklch(1 0 0), oklch(0.7 0.2 240));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cyber-grid {
+    background-image: linear-gradient(rgba(0, 217, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 217, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .glassmorphic {
+    backdrop-filter: blur(10px);
+    background: rgba(18, 18, 18, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+  }
+
+  /* Added button glow effects for CTAs */
+  .btn-glow-blue:hover {
+    box-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .btn-glow-purple:hover {
+    box-shadow: 0 0 30px rgba(162, 89, 255, 0.5);
+    transition: box-shadow 0.3s ease;
   }
 }
